@@ -1,15 +1,23 @@
-# Visualizador de árvore B
+# vizalg
 
-Inserção, remoção e busca passo a passo, com split, redistribuição e concatenação.
+Visualizações de algoritmos com base na [Big-O-Library](https://thallesgsrv.github.io/Big-O-Library/).
 
-Baseado em https://thallesgsrv.github.io/Big-O-Library/docs/03-periodo/eda/arvores/arvore-b/
+HTML, CSS e JavaScript puros. Abra o `index.html` no navegador.
 
-## Rodar
-Abra o `index.html` no navegador. Não precisa instalar nada.
+## Estrutura
 
-## Publicar no GitHub Pages
-1. Crie um repositório no GitHub.
-2. Envie `index.html`, `style.css`, `script.js` e `README.md` para a raiz.
-3. Em Settings > Pages, escolha "Deploy from a branch", branch `main`, pasta `/ (root)`.
-4. O site fica em `https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/`.
-# arvore-b
+    index.html              lista de algoritmos
+    assets/css/base.css     visual de todas as páginas
+    assets/js/player.js     anterior, reproduzir, próximo, fim e velocidade
+    algoritmos/<nome>/      uma pasta por algoritmo (index.html e <nome>.js)
+
+## Adicionar um algoritmo
+
+1. Copie `algoritmos/arvore-b` para `algoritmos/<nome>`.
+2. No JavaScript, gere uma lista de quadros `{msg, ...}` e escreva `render(quadro, ms)`.
+3. Chame `Vizalg.player(render).load(quadros)`, mantendo os ids dos controles do player no HTML.
+4. Adicione o link no `index.html` da raiz.
+
+## GitHub Pages
+
+Settings > Pages > Deploy from a branch > `main` / `(root)`.

@@ -1,0 +1,24 @@
+:root{color-scheme:light dark;--bg:#f6f7f9;--panel:#fff;--ink:#17202a;--soft:#5b6775;--line:#d3d9e0;--accent:#14655a;--on:#fff;--key:#eef1f4;--hi:#f6d365;--del:#b3261e}
+@media(prefers-color-scheme:dark){:root{--bg:#0b0f14;--panel:#121821;--ink:#e6ebf0;--soft:#98a5b3;--line:#27313d;--accent:#6fcfbd;--on:#0b0f14;--key:#1d2632}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+header{display:flex;justify-content:space-between;padding:12px max(16px,calc(50% - 520px));border-bottom:1px solid var(--line);background:var(--panel)}
+header a{text-decoration:none;color:var(--soft)}header a:first-child{color:var(--ink);font-weight:700}
+main{max-width:1072px;margin:auto;padding:28px 16px}
+h1{margin:0;font-size:1.75rem}h2{font-size:1.1rem;margin:28px 0 8px}a{color:var(--accent)}.sub{color:var(--soft);margin:4px 0 16px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input,select,button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:6px 12px}
+button{cursor:pointer}button:hover:enabled{border-color:var(--accent)}button:disabled{opacity:.4;cursor:default}
+button.main{background:var(--accent);border-color:var(--accent);color:var(--on)}
+#in{flex:1;min-width:160px}input[type=range]{padding:0;accent-color:var(--accent)}.right{margin-left:auto}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.stage{margin:16px 0;background:var(--panel);border:1px solid var(--line);border-radius:6px}
+.stage .bar{padding:10px 12px;border-top:1px solid var(--line)}
+#view{overflow-x:auto;min-height:340px;padding:12px 0}
+#msg{margin:0;padding:10px 14px;border-top:1px solid var(--line);min-height:3.2em}
+.list{list-style:none;padding:0;border-top:1px solid var(--line)}
+.list a{display:flex;flex-wrap:wrap;gap:4px 16px;padding:12px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.list a:hover strong{color:var(--accent)}.list span{color:var(--soft)}
+svg{display:block}svg text{font:14px ui-monospace,Consolas,monospace;fill:var(--ink);text-anchor:middle}
+.box rect{fill:var(--panel);stroke:var(--soft)}.box.hi rect{stroke:var(--accent);stroke-width:3}.box.empty rect{stroke-dasharray:5 4}
+.key{cursor:pointer}.key rect{fill:var(--key)}.key.mv rect{fill:var(--hi)}.key.mv text{fill:#17202a}
+.key.out rect{fill:var(--del)}.key.out text{fill:#fff}path{stroke:var(--soft);fill:none}

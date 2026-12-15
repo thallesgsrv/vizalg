@@ -1,5 +1,8 @@
+// Árvore B. Segue o material da Big-O-Library.
 const $=id=>document.getElementById(id);
-let m=4,min=1,uid=0,root,frames=[],at=0,timer=null;
+let m=4,min=1,uid=0,root,frames=[];
+
+// ---------- estrutura: cada operação grava quadros em `frames` ----------
 const node=()=>({id:++uid,keys:[],kids:[]});
 const leaf=n=>!n.kids.length;
 const copy=n=>({id:n.id,keys:[...n.keys],kids:n.kids.map(copy)});
@@ -84,14 +87,14 @@ function find(v){
   }
 }
 
+// ---------- desenho ----------
 const NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg'),layers=[0,1,2].map(()=>svg.appendChild(document.createElementNS(NS,'g')));
-svg.setAttribute('role','img');$('view').append(svg);
+svg.setAttribute('aria-label','Árvore B atual');$('view').append(svg);
 const items=new Map();let raf=0;
-const dur=()=>[1300,1000,750,500,300][$('spd').value-1];
 function make(type,id){
   const el=document.createElementNS(NS,type==='e'?'path':'g');
   if(type==='b')el.innerHTML='<rect height="44" />';
-  if(type==='k'){el.innerHTML=`<rect x="2" y="2" width="36" height="36" /><text x="20" y="26">${parseInt(id.slice(1))}</text>`;el.dataset.k=parseInt(id.slice(1))}
+  if(type==='k'){el.innerHTML=`<rect x="2" y="2" width="36" height="36" /><text x="20" y="26">${parseInt(id.slice(1))}</text>`;const k=parseInt(id.slice(1));el.dataset.k=k;el.setAttribute('tabindex',0);el.setAttribute('role','button');el.setAttribute('aria-label','Remover '+k)}
   layers['ebk'.indexOf(type)].append(el);return el;
 }
 function paint(it){
@@ -99,8 +102,8 @@ function paint(it){
   if(it.type==='e')it.el.setAttribute('d',`M${a} ${b}L${c} ${d}`);
   else{it.el.setAttribute('transform',`translate(${a} ${b})`);if(it.type==='b')it.el.firstChild.setAttribute('width',c)}
 }
-function draw(){
-  const f=frames[at],T=new Map(),seen={};let depth=0;
+function render(f,D,jump){
+  const T=new Map(),seen={};let depth=0;
   const own=n=>Math.max(1,n.keys.length)*40+4;
   const width=n=>n.w=Math.max(own(n),n.kids.reduce((s,k)=>s+width(k),0)+20*Math.max(0,n.kids.length-1));
   const W=width(f.t),full=Math.max(W+32,$('view').clientWidth);
@@ -128,7 +131,7 @@ function draw(){
       it={type:t.type,el:make(t.type,id),v:from,o};items.set(id,it);
     }
     if(it.type!=='e'){
-      const moved=it.type==='k'&&(it.o===0||Math.abs(it.v[1]-t.v[1])>20);
+      const moved=!jump&&it.type==='k'&&(it.o===0||Math.abs(it.v[1]-t.v[1])>20);
       it.el.setAttribute('class',t.cls||'key'+(moved?' mv':''));
     }
     go.push({id,it,a:[...it.v],b:t.v,oa:it.o,ob:1});
@@ -139,48 +142,41 @@ function draw(){
     go.push({id,it,a:[...it.v],b,oa:it.o,ob:0,dead:true});
   }
   cancelAnimationFrame(raf);
-  const t0=performance.now(),D=dur();
+  const t0=performance.now();
   (function step(now){
-    const p=Math.min(1,Math.max(0,(now-t0)/D)),e=p<.5?4*p*p*p:1-Math.pow(2-2*p,3)/2;
+    const p=D?Math.min(1,Math.max(0,(now-t0)/D)):1,e=p<.5?4*p*p*p:1-Math.pow(2-2*p,3)/2;
     for(const g of go){
       g.it.v=g.a.map((x,i)=>x+(g.b[i]-x)*e);g.it.o=g.oa+(g.ob-g.oa)*e;paint(g.it);
       if(p===1&&g.dead){g.it.el.remove();items.delete(g.id)}
     }
     if(p<1)raf=requestAnimationFrame(step);
   })(t0);
-  const m0=f.msg,tag=/^Split/.test(m0)?['Split','w']:/^Redis/.test(m0)?['Redistribuição','w']:/^Concat/.test(m0)?['Concatenação','w']:/^(Underflow|A raiz ficou)/.test(m0)?['Atenção','d']:/^Apaga/.test(m0)?['Remoção','d']:['',''];
-  $('tag').textContent=tag[0]&&tag[0]+':';$('tag').className=tag[1];
-  $('txt').textContent=m0.replace(/^(Split|Redistribuição|Concatenação|Underflow): /,'');
-  $('count').textContent=`${at+1} de ${frames.length}`;
-  $('prev').disabled=!at;$('next').disabled=$('play').disabled=at===frames.length-1;
+  const h=f.hi[0]&&T.get('b'+f.hi[0]),view=$('view');
+  if(h)view.scrollTo({left:h.v[0]+h.v[2]/2-view.clientWidth/2,behavior:D?'smooth':'auto'});
 }
-function stop(){clearInterval(timer);timer=null;$('play').textContent='Reproduzir'}
-function play(){
-  stop();$('play').textContent='Pausar';
-  timer=setInterval(()=>{if(at<frames.length-1){at++;draw()}if(at===frames.length-1)stop()},dur()+700);
+
+// ---------- controles ----------
+const player=Vizalg.player(render);
+function run(op,list){frames=[];list.forEach(op);player.load(frames)}
+function input(){
+  const parts=$('in').value.split(/[\s,;]+/).filter(Boolean);
+  const ok=parts.length&&parts.length<=60&&parts.every(p=>/^-?\d+$/.test(p)&&+p>=-999&&+p<=9999);
+  if(!ok){player.warn('Digite de 1 a 60 números inteiros entre -999 e 9999, separados por espaço ou vírgula.');return []}
+  $('in').value='';return parts.map(Number);
 }
-function run(op,list){
-  stop();
-  if(!list.length){$('msg').textContent='Digite pelo menos um número inteiro, por exemplo 25.';return}
-  frames=[];at=0;list.forEach(op);draw();play();
-}
-const input=()=>{const l=($('in').value.match(/-?\d+/g)||[]).slice(0,60).map(Number);$('in').value='';return l};
-function reset(list,msg){
-  stop();m=+$('ord').value;min=Math.floor((m-1)/2);root=node();
-  frames=[];list.forEach(add);frames=[];snap(msg);at=0;draw();
+const apply=op=>{const l=input();if(l.length)run(op,l)};
+function reset(keys,msg){
+  m=+$('ord').value;min=Math.floor((m-1)/2);root=node();
+  keys.forEach(add);frames=[];snap(msg);player.load(frames);
   $('rules').textContent=`Ordem ${m}: cada nó tem no máximo ${m-1} chaves e, fora a raiz, no mínimo ${min}.`;
 }
-const ten=[10,20,30,40,50,60,70,80,90,100];
-$('add').onclick=()=>run(add,input());
-$('del').onclick=()=>run(remove,input());
-$('find').onclick=()=>run(find,input().slice(0,1));
-$('in').onkeydown=e=>{if(e.key==='Enter')$('add').click()};
-$('ex').onclick=()=>reset(ten,'Árvore com 10, 20, …, 100 carregada.');
-$('demo').onclick=()=>{reset(ten,'');run(remove,[100,90,50,40])};
+$('form').onsubmit=e=>{e.preventDefault();apply(add)};
+$('del').onclick=()=>apply(remove);
+$('find').onclick=()=>apply(find);
 $('clr').onclick=()=>reset([],'Árvore vazia. Insira uma chave.');
-$('ord').onchange=()=>{const k=[];(function walk(n){n.keys.forEach(x=>k.push(x));n.kids.forEach(walk)})(root);reset(k,'Árvore remontada com a nova ordem.')};
-$('view').onclick=e=>{const g=e.target.closest('.k');if(g&&at===frames.length-1)run(remove,[+g.dataset.k])};
-$('prev').onclick=()=>{stop();at--;draw()};
-$('next').onclick=()=>{stop();at++;draw()};
-$('play').onclick=()=>timer?stop():play();
-reset(ten,'Árvore com 10, 20, …, 100. Insira, remova ou clique numa chave.');
+$('ord').onchange=()=>{const k=[];(function walk(n){n.keys.forEach(x=>k.push(x));n.kids.forEach(walk)})(root);
+  reset(k,'Árvore remontada: as chaves foram reinseridas na nova ordem, então o formato não reflete o histórico.')};
+const pick=e=>{const g=e.target.closest('.key');if(g&&player.atEnd())run(remove,[+g.dataset.k])};
+$('view').onclick=pick;
+$('view').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e)}};
+reset([],'Árvore vazia. Insira uma chave.');

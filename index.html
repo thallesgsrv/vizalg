@@ -2,30 +2,19 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Visualizador de árvore B</title>
-<link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vizalg</title>
+<link rel="stylesheet" href="assets/css/base.css">
 </head>
 <body>
+<header><a href="index.html">vizalg</a><a href="https://thallesgsrv.github.io/Big-O-Library/">Big-O-Library</a></header>
 <main>
-<h1>Árvore B</h1>
-<p>Digite uma ou mais chaves. Clique numa chave da árvore para removê-la.</p>
-<div class="row">
-<input type="text" id="in" inputmode="text" aria-label="Chaves, separadas por espaço ou vírgula" placeholder="Ex.: 15 ou 5, 8, 12">
-<button id="add">Inserir</button><button id="del">Remover</button><button id="find">Buscar</button>
-</div>
-<div class="row">
-<label>Ordem <select id="ord"><option>4</option><option>6</option><option>8</option></select></label>
-<button id="ex">Carregar 10 a 100</button><button id="demo">Remover 100, 90, 50, 40</button><button id="clr">Limpar</button>
-</div>
-<div id="view"></div>
-<div id="msg" aria-live="polite"><span id="tag"></span><span id="txt"></span></div>
-<div class="row">
-<button id="prev">Anterior</button><button id="play">Reproduzir</button><button id="next">Próximo</button><span id="count"></span><label>Velocidade <input type="range" id="spd" min="1" max="5" value="2"></label>
-</div>
-<p id="rules"></p>
-<p>Baseado na página <a href="https://thallesgsrv.github.io/Big-O-Library/docs/03-periodo/eda/arvores/arvore-b/" target="_blank" rel="noopener">Árvore B, da Big-O-Library</a>.</p>
+<h1>Algoritmos, passo a passo</h1>
+<p class="sub">Visualizações que acompanham os materiais da Big-O-Library.</p>
+<h2>Árvores</h2>
+<ul class="list">
+<li><a href="algoritmos/arvore-b/index.html"><strong>Árvore B</strong><span>Inserção, remoção e busca</span></a></li>
+</ul>
 </main>
-<script src="script.js"></script>
 </body>
 </html>
