@@ -11,7 +11,9 @@ function executar(operacao, valores) {
 }
 
 function lerChaves() {
-  const partes = porId('in').value.split(/[\s,;]+/).filter(Boolean);
+  const partes = porId('in')
+    .value.split(/[\s,;]+/)
+    .filter(Boolean);
   const valida = (p) => /^-?\d+$/.test(p) && Number(p) >= -999 && Number(p) <= 9999;
 
   if (partes.length === 0 || partes.length > 60 || !partes.every(valida)) {

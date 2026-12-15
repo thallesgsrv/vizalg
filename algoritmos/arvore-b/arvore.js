@@ -125,7 +125,9 @@ class ArvoreB {
     pai.filhos.splice(i + 1, 0, direita);
     this.registrar(
       `Split: a mediana ${mediana} sobe, formando ${esquerda} e ${direita}.`,
-      pai, esquerda, direita,
+      pai,
+      esquerda,
+      direita,
     );
   }
 

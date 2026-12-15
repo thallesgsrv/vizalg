@@ -198,5 +198,35 @@ svg text {
 }
 path {
   stroke: var(--soft);
-  fill: none;
+  fill: var(--panel);
+}
+
+.key.vazio rect {
+  fill: var(--panel);
+  stroke: var(--line);
+}
+.key rect {
+  stroke: var(--soft);
+}
+svg text.nota {
+  font-size: 12px;
+  fill: var(--soft);
+}
+.key.vermelho rect {
+  fill: #b3261e;
+}
+.key.preto rect {
+  fill: #222831;
+}
+.key.vermelho text:not(.nota),
+.key.preto text:not(.nota) {
+  fill: #fff;
+}
+.key.vermelho.mv rect,
+.key.preto.mv rect {
+  stroke: var(--hi);
+  stroke-width: 4;
+}
+.key.vermelho.mv text {
+  fill: #fff;
 }

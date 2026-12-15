@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tabela hash aberta | vizalg</title>
+    <link rel="stylesheet" href="../../assets/css/base.css" />
+  </head>
+  <body>
+    <header>
+      <a href="../../index.html">vizalg</a
+      ><a href="https://thallesgsrv.github.io/Big-O-Library/">Big-O-Library</a>
+    </header>
+    <main>
+      <h1>Tabela hash aberta</h1>
+      <p class="sub">
+        Endereçamento aberto com sondagem linear.
+        <a
+          href="https://thallesgsrv.github.io/Big-O-Library/docs/03-periodo/eda/estruturas-lineares/tabela-hash/"
+          >Ler o material</a
+        >
+      </p>
+      <div class="bar">
+        <input
+          id="in"
+          aria-label="Valores"
+          placeholder="Valores, ex.: 5 8 12"
+          autocomplete="off"
+        /><span id="ops" class="bar"></span><button id="clr">Limpar</button>
+      </div>
+      <section class="stage">
+        <div id="view"></div>
+        <p id="msg" aria-live="polite"></p>
+        <div class="bar">
+          <button id="prev">Anterior</button><button id="play">Reproduzir</button
+          ><button id="next">Próximo</button><button id="end">Fim</button><span id="count"></span
+          ><label class="right"
+            >Velocidade <input type="range" id="spd" min="1" max="5" value="3"
+          /></label>
+        </div>
+      </section>
+    </main>
+    <script src="../../assets/js/player.js"></script>
+    <script src="../../assets/js/estrutura.js"></script>
+    <script src="hash-aberto.js"></script>
+  </body>
+</html>

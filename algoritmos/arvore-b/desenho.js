@@ -2,9 +2,9 @@
 
 const Desenho = (() => {
   const SVG = 'http://www.w3.org/2000/svg';
-  const CHAVE = 40;   // largura de cada chave
-  const VAO = 20;     // espaço entre nós vizinhos
-  const NIVEL = 96;   // distância entre níveis
+  const CHAVE = 40; // largura de cada chave
+  const VAO = 20; // espaço entre nós vizinhos
+  const NIVEL = 96; // distância entre níveis
   const TOPO = 44;
 
   const area = document.getElementById('view');
@@ -46,7 +46,10 @@ const Desenho = (() => {
       if (quadro.destaques.includes(no.id)) classe += ' hi';
       if (no.chaves.length === 0) classe += ' empty';
       alvos.set(`no${no.id}`, {
-        tipo: 'no', pos: [esquerda, topo, largura], classe, primeira: no.chaves[0],
+        tipo: 'no',
+        pos: [esquerda, topo, largura],
+        classe,
+        primeira: no.chaves[0],
       });
 
       no.chaves.forEach((valor, i) => {
@@ -137,7 +140,13 @@ const Desenho = (() => {
         const destacar = !semDestaque && (novo || mudouDeNivel);
         item.el.setAttribute('class', destacar ? 'key mv' : 'key');
       }
-      movimentos.push({ id, item, de: [...item.pos], para: alvo.pos, opacidade: [item.opacidade, 1] });
+      movimentos.push({
+        id,
+        item,
+        de: [...item.pos],
+        para: alvo.pos,
+        opacidade: [item.opacidade, 1],
+      });
     }
 
     // O que não existe mais some; chaves apagadas caem.
@@ -148,7 +157,14 @@ const Desenho = (() => {
         para[1] += 70;
         item.el.setAttribute('class', 'key out');
       }
-      movimentos.push({ id, item, de: [...item.pos], para, opacidade: [item.opacidade, 0], sair: true });
+      movimentos.push({
+        id,
+        item,
+        de: [...item.pos],
+        para,
+        opacidade: [item.opacidade, 0],
+        sair: true,
+      });
     }
     return movimentos;
   }
