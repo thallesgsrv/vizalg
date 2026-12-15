@@ -13,7 +13,7 @@ function desenhar() {
     const y = 20 + i * 64;
     nos.push({ id: indices[i].id, texto: i, x: 20, y, nota: '', vazio: true });
     balde.forEach((x, j) => {
-      nos.push({ id: x.id, texto: x.valor, x: 110 + j * 76, y, nota: '' });
+      nos.push({ id: x.id, texto: x.valor, x: 110 + j * 76, y, nota: '', forma: 'no' });
       ligacoes.push([j ? balde[j - 1].id : indices[i].id, x.id]);
     });
   });

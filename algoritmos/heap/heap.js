@@ -12,6 +12,7 @@ function desenhar() {
       x: ((i - vagas + 1.5) * largura) / vagas - 24,
       y: 20 + nivel * 72,
       nota: i,
+      forma: 'no',
     };
   });
   const ligacoes = heap.slice(1).map((x, i) => [heap[Math.floor(i / 2)].id, x.id]);

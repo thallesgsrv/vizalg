@@ -17,6 +17,7 @@ const Binaria = {
         y: 20 + nivel * 72,
         nota: '',
         classe: no.cor,
+        forma: 'no',
       });
       visitar(no.dir, nivel + 1);
       for (const filho of [no.esq, no.dir]) if (filho) ligacoes.push([no.id, filho.id]);

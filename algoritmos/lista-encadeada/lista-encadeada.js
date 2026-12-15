@@ -25,6 +25,7 @@ Estrutura.iniciar({
       x: 20 + i * 76,
       y: 120,
       nota: i === 0 ? 'cabeça' : '',
+      forma: 'no',
     })),
     setas: true,
     ligacoes: lista.slice(1).map((x, i) => [lista[i].id, x.id]),

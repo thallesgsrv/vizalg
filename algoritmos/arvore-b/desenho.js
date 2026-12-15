@@ -104,7 +104,7 @@ const Desenho = (() => {
     if (alvo.tipo === 'chave') {
       const original = id.startsWith('copia') && itens.get(`chave${alvo.valor}`);
       if (original) return { pos: [...original.pos], opacidade: 1 };
-      return { pos: [alvo.pos[0], -40], opacidade: 0 };
+      return { pos: [...alvo.pos], opacidade: 0 };
     }
     if (alvo.tipo === 'no') {
       const chave = itens.get(`chave${alvo.primeira}`);

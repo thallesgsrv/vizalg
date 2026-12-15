@@ -17,11 +17,15 @@ const Estrutura = (() => {
     let quadros = [];
     let animacao = 0;
 
+    // Vetores e células são quadrados; nós (árvores e listas) são círculos.
+    // As duas formas ocupam o mesmo espaço: x de 4 a 44 e y de 0 a 40.
     function criar(no) {
       const g = caixas.appendChild(document.createElementNS(SVG, 'g'));
-      g.innerHTML =
-        '<rect width="48" height="40"/><text x="24" y="25"></text><text class="nota" x="24" y="56"></text>';
-      return { g, x: no.x, y: no.y - 40 };
+      const forma =
+        no.forma === 'no' ? '<circle cx="24" cy="20" r="20"/>' : '<rect x="4" width="40" height="40"/>';
+      g.innerHTML = `${forma}<text x="24" y="25"></text><text class="nota" x="24" y="56"></text>`;
+      g.style.opacity = 0;
+      return { g, x: no.x, y: no.y, opacidade: 0 };
     }
 
     function pintar({ nos, ligacoes, setas }, duracao) {
@@ -42,7 +46,7 @@ const Estrutura = (() => {
         const [, texto, nota] = atual.g.children;
         texto.textContent = no.texto;
         nota.textContent = no.nota;
-        return { atual, de: [atual.x, atual.y], para: [no.x, no.y] };
+        return { atual, de: [atual.x, atual.y], para: [no.x, no.y], visivel: atual.opacidade };
       });
 
       svg.setAttribute('width', Math.max(area.clientWidth, ...nos.map((no) => no.x + 72)));
@@ -51,9 +55,12 @@ const Estrutura = (() => {
       const inicio = performance.now();
       (function passo(agora) {
         const t = duracao ? Math.min(1, Math.max(0, (agora - inicio) / duracao)) : 1;
-        for (const { atual, de, para } of movimentos) {
+        for (const { atual, de, para, visivel } of movimentos) {
           atual.x = de[0] + (para[0] - de[0]) * t;
           atual.y = de[1] + (para[1] - de[1]) * t;
+          // Item novo aparece no próprio lugar, só ganhando opacidade.
+          atual.opacidade = visivel + (1 - visivel) * t;
+          atual.g.style.opacity = atual.opacidade;
           atual.g.setAttribute('transform', `translate(${atual.x} ${atual.y})`);
         }
         linhas.innerHTML = ligacoes
@@ -61,8 +68,8 @@ const Estrutura = (() => {
           .map(([a, b]) => {
             if (!setas) return `<path d="M${a.x + 24} ${a.y + 20}L${b.x + 24} ${b.y + 20}"/>`;
             // Nas listas, a seta sai da borda direita e chega na borda esquerda.
-            const ponta = `M${b.x - 6} ${b.y + 15}L${b.x} ${b.y + 20}L${b.x - 6} ${b.y + 25}`;
-            return `<path d="M${a.x + 48} ${a.y + 20}L${b.x} ${b.y + 20}${ponta}"/>`;
+            const ponta = `M${b.x - 2} ${b.y + 14}L${b.x + 4} ${b.y + 20}L${b.x - 2} ${b.y + 26}`;
+            return `<path d="M${a.x + 44} ${a.y + 20}L${b.x + 4} ${b.y + 20}${ponta}"/>`;
           })
           .join('');
         if (t < 1) animacao = requestAnimationFrame(passo);
