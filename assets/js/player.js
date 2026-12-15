@@ -1,29 +1,75 @@
 // Player comum a todos os algoritmos.
-// Uso: const p = Vizalg.player(render); p.load(quadros);
-// Cada quadro tem {msg, ...}; render(quadro, duraçãoMs) desenha na tela.
-const Vizalg={player(render){
-  const el=id=>document.getElementById(id);
-  const still=matchMedia('(prefers-reduced-motion: reduce)');
-  let frames=[],at=0,timer=null;
-  const dur=()=>still.matches?0:[1300,1000,750,500,300][el('spd').value-1];
-  function show(jump){
-    render(frames[at],dur(),jump);
-    el('msg').textContent=frames[at].msg;
-    el('count').textContent=`${at+1} / ${frames.length}`;
-    el('prev').disabled=!at;
-    el('next').disabled=el('end').disabled=el('play').disabled=at===frames.length-1;
-  }
-  function stop(){clearTimeout(timer);timer=null;el('play').textContent='Reproduzir'}
-  function tick(){timer=setTimeout(()=>{at++;show();at<frames.length-1?tick():stop()},dur()+700)}
-  function play(){stop();if(at<frames.length-1){el('play').textContent='Pausar';tick()}}
-  const go=i=>{stop();at=i;show()};
-  el('prev').onclick=()=>go(at-1);
-  el('next').onclick=()=>go(at+1);
-  el('end').onclick=()=>{stop();at=frames.length-1;show(true)};
-  el('play').onclick=()=>timer?stop():play();
-  return{
-    load(f){stop();frames=f;at=0;show();play()},
-    warn(t){stop();el('msg').textContent=t},
-    atEnd:()=>at===frames.length-1
-  };
-}};
+//
+//   const player = Vizalg.player(desenhar);
+//   player.load(quadros);
+//
+// Cada quadro precisa de `msg`. A função `desenhar(quadro, duracao, pulou)`
+// é responsável por mostrá-lo na tela.
+
+const Vizalg = {
+  player(desenhar) {
+    const porId = (id) => document.getElementById(id);
+    const reduzirMovimento = matchMedia('(prefers-reduced-motion: reduce)');
+    const duracoes = [1300, 1000, 750, 500, 300];
+    let quadros = [];
+    let atual = 0;
+    let espera = null;
+
+    const duracao = () => (reduzirMovimento.matches ? 0 : duracoes[porId('spd').value - 1]);
+    const noFim = () => atual === quadros.length - 1;
+
+    function mostrar(pulou) {
+      desenhar(quadros[atual], duracao(), pulou);
+      porId('msg').textContent = quadros[atual].msg;
+      porId('count').textContent = `${atual + 1} / ${quadros.length}`;
+      porId('prev').disabled = atual === 0;
+      for (const id of ['play', 'next', 'end']) porId(id).disabled = noFim();
+    }
+
+    function parar() {
+      clearTimeout(espera);
+      espera = null;
+      porId('play').textContent = 'Reproduzir';
+    }
+
+    function agendar() {
+      espera = setTimeout(() => {
+        atual++;
+        mostrar();
+        if (noFim()) parar();
+        else agendar();
+      }, duracao() + 700);
+    }
+
+    function reproduzir() {
+      parar();
+      if (noFim()) return;
+      porId('play').textContent = 'Pausar';
+      agendar();
+    }
+
+    function irPara(indice, pulou) {
+      parar();
+      atual = indice;
+      mostrar(pulou);
+    }
+
+    porId('prev').addEventListener('click', () => irPara(atual - 1));
+    porId('next').addEventListener('click', () => irPara(atual + 1));
+    porId('end').addEventListener('click', () => irPara(quadros.length - 1, true));
+    porId('play').addEventListener('click', () => (espera ? parar() : reproduzir()));
+
+    return {
+      load(novos) {
+        quadros = novos;
+        irPara(0);
+        reproduzir();
+      },
+      warn(texto) {
+        parar();
+        porId('msg').textContent = texto;
+      },
+      atEnd: noFim,
+    };
+  },
+};

@@ -9,12 +9,12 @@ HTML, CSS e JavaScript puros. Abra o `index.html` no navegador.
     index.html              lista de algoritmos
     assets/css/base.css     visual de todas as páginas
     assets/js/player.js     anterior, reproduzir, próximo, fim e velocidade
-    algoritmos/<nome>/      uma pasta por algoritmo (index.html e <nome>.js)
+    algoritmos/<nome>/      uma pasta por algoritmo (index.html, lógica, desenho e controles)
 
 ## Adicionar um algoritmo
 
 1. Copie `algoritmos/arvore-b` para `algoritmos/<nome>`.
-2. No JavaScript, gere uma lista de quadros `{msg, ...}` e escreva `render(quadro, ms)`.
+2. Na lógica, gere uma lista de quadros `{msg, ...}` e escreva `render(quadro, ms)`.
 3. Chame `Vizalg.player(render).load(quadros)`, mantendo os ids dos controles do player no HTML.
 4. Adicione o link no `index.html` da raiz.
 
