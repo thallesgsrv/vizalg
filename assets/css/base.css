@@ -1,74 +1,190 @@
+/* Visual do vizalg, herdado da Big-O-Library: mesma paleta, mesmas fontes e mesmo
+   jeito de alternar claro/escuro (a classe .dark no <html>, chave "color-theme"). */
+
+@font-face {
+  font-family: "Fraunces";
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/fraunces-normal-600-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/ibm-plex-mono-normal-400-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/ibm-plex-mono-normal-500-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/ibm-plex-mono-normal-600-latin.woff2") format("woff2");
+}
+
 :root {
-  color-scheme: light dark;
-  --bg: #f6f7f9;
-  --panel: #fff;
-  --ink: #17202a;
-  --soft: #5b6775;
-  --line: #d3d9e0;
-  --accent: #14655a;
-  --on: #fff;
-  --key: #eef1f4;
-  --hi: #f6d365;
-  --del: #b3261e;
+  --bg: #faf8f3;
+  --card: #ffffff;
+  --line: #e3ddcf;
+  --txt: #1c1b18;
+  --body: #4a463f;
+  --mute: #6b675e;
+  --ac: #a34a07;
+  --ac-h: #7c3305;
+  --btn: #a34a07;
+  --btn-t: #ffffff;
+  --well: #f6f2e8;
+  --key: #f1ecdf;
+  --del: #c62828;
+  --shadow: 0 1px 2px rgba(20, 16, 8, 0.04);
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --serif: "Fraunces", Georgia, serif;
+  --r: 12px;
+  color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0b0f14;
-    --panel: #121821;
-    --ink: #e6ebf0;
-    --soft: #98a5b3;
-    --line: #27313d;
-    --accent: #6fcfbd;
-    --on: #0b0f14;
-    --key: #1d2632;
-  }
+:root.dark {
+  --bg: #0b0f14;
+  --card: #141a22;
+  --line: #243040;
+  --txt: #e6e1d5;
+  --body: #b8b3a8;
+  --mute: #9aa3ae;
+  --ac: #ffb000;
+  --ac-h: #ffcb4d;
+  --btn: #ffb000;
+  --btn-t: #0b0f14;
+  --key: #1f2833;
+  --well: rgba(127, 127, 127, 0.08);
+  color-scheme: dark;
 }
+
 * {
   box-sizing: border-box;
 }
+html {
+  background: var(--bg);
+}
 body {
   margin: 0;
+  min-height: 100vh;
   background: var(--bg);
-  color: var(--ink);
-  font:
-    16px/1.55 system-ui,
-    sans-serif;
+  color: var(--body);
+  font: 400 15px/1.7 var(--mono);
+  -webkit-font-smoothing: antialiased;
 }
+::selection {
+  background: color-mix(in srgb, var(--ac) 28%, transparent);
+}
+a {
+  color: var(--ac);
+}
+a:hover {
+  color: var(--ac-h);
+}
+:focus-visible {
+  outline: 2px solid var(--ac);
+  outline-offset: 2px;
+}
+
+/* ───── Cabeçalho ───── */
 header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  padding: 12px max(16px, calc(50% - 520px));
-  border-bottom: 1px solid var(--line);
-  background: var(--panel);
+  padding: 0 max(clamp(20px, 5vw, 40px), calc(50% - 520px));
+  height: 56px;
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 1px 0 var(--line);
 }
-header a {
+.logo {
+  color: var(--txt);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1;
   text-decoration: none;
-  color: var(--soft);
 }
-header a:first-child {
-  color: var(--ink);
-  font-weight: 700;
+.logo:hover {
+  color: var(--txt);
 }
+.logo .ac,
+.logo .cur {
+  color: var(--ac);
+}
+.logo .cur {
+  margin-left: 0.08em;
+  animation: blink 1s steps(1) 5;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+#tema {
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
+  color: var(--mute);
+  background: transparent;
+}
+#tema:hover {
+  color: var(--txt);
+  border-color: var(--ac);
+}
+#tema svg {
+  width: 16px;
+  height: 16px;
+}
+#tema .lua,
+:root.dark #tema .sol {
+  display: none;
+}
+:root.dark #tema .lua {
+  display: block;
+}
+
+/* ───── Texto ───── */
 main {
-  max-width: 1072px;
+  max-width: 1120px;
   margin: auto;
-  padding: 28px 16px;
+  padding: 48px clamp(20px, 5vw, 40px) 72px;
+}
+h1,
+h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  color: var(--txt);
+  letter-spacing: -0.01em;
 }
 h1 {
   margin: 0;
-  font-size: 1.75rem;
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  line-height: 1.15;
 }
 h2 {
-  font-size: 1.1rem;
-  margin: 28px 0 8px;
-}
-a {
-  color: var(--accent);
+  margin: 48px 0 16px;
+  font-size: 1.4rem;
 }
 .sub {
-  color: var(--soft);
-  margin: 4px 0 16px;
+  max-width: 68ch;
+  margin: 12px 0 28px;
+  color: var(--mute);
+  font-size: 14px;
 }
+
+/* ───── Controles ───── */
 .bar {
   display: flex;
   flex-wrap: wrap;
@@ -79,100 +195,197 @@ input,
 select,
 button {
   font: inherit;
-  color: var(--ink);
-  background: var(--panel);
+  font-size: 14px;
+  color: var(--txt);
+  background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 4px;
-  padding: 6px 12px;
+  border-radius: 8px;
+  padding: 7px 14px;
+  min-height: 38px;
+}
+input::placeholder {
+  color: var(--mute);
 }
 button {
   cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.1s ease;
 }
 button:hover:enabled {
-  border-color: var(--accent);
+  border-color: var(--ac);
+}
+button:active:enabled {
+  transform: scale(0.97);
 }
 button:disabled {
   opacity: 0.4;
   cursor: default;
 }
-button.main {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--on);
+button.main,
+#ops button:first-child {
+  background: var(--btn);
+  border-color: var(--btn);
+  color: var(--btn-t);
+  font-weight: 600;
+}
+button.main:hover:enabled,
+#ops button:first-child:hover:enabled {
+  background: var(--ac-h);
+  border-color: var(--ac-h);
+  color: var(--btn-t);
+}
+#ops {
+  display: contents;
 }
 #in {
   flex: 1;
-  min-width: 160px;
+  min-width: 180px;
+}
+label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--mute);
+  font-size: 14px;
 }
 input[type="range"] {
   padding: 0;
-  accent-color: var(--accent);
+  min-height: 0;
+  accent-color: var(--ac);
 }
 .right {
   margin-left: auto;
 }
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+#count {
+  color: var(--mute);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
 }
+
+/* ───── Palco da visualização ───── */
 .stage {
-  margin: 16px 0;
-  background: var(--panel);
+  margin: 20px 0;
+  background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: var(--r);
+  box-shadow: var(--shadow);
+  overflow: hidden;
 }
 .stage .bar {
-  padding: 10px 12px;
+  padding: 12px 16px;
   border-top: 1px solid var(--line);
 }
 #view {
   overflow-x: auto;
   min-height: 340px;
+  margin: 12px;
   padding: 12px 0;
+  background: var(--well);
+  border-radius: 8px;
 }
 #msg {
   margin: 0;
-  padding: 10px 14px;
+  padding: 12px 16px;
+  min-height: 3.4em;
+  color: var(--txt);
+  font-size: 14px;
   border-top: 1px solid var(--line);
-  min-height: 3.2em;
+  box-shadow: inset 3px 0 0 var(--ac);
 }
-.list {
+
+/* ───── Lista de algoritmos (home) ───── */
+.cards {
   list-style: none;
+  margin: 0;
   padding: 0;
-  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
 }
-.list a {
+.card {
+  position: relative;
   display: flex;
-  flex-wrap: wrap;
-  gap: 4px 16px;
-  padding: 12px 4px;
-  border-bottom: 1px solid var(--line);
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  padding: 24px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  color: inherit;
   text-decoration: none;
-  color: var(--ink);
+  transition:
+    border-color 0.2s ease,
+    transform 0.25s ease;
 }
-.list a:hover strong {
-  color: var(--accent);
+.card:hover {
+  color: inherit;
+  border-color: var(--ac);
 }
-.list span {
-  color: var(--soft);
+.card .barra {
+  width: 36px;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--ac);
+  transition: width 0.25s ease;
 }
+.card:hover .barra {
+  width: 56px;
+}
+.card strong {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--txt);
+}
+.card span.d {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--mute);
+}
+.card .go {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-top: auto;
+  align-self: flex-end;
+  color: var(--mute);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  transition:
+    transform 0.25s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+.card .go svg {
+  width: 16px;
+  height: 16px;
+}
+.card:hover .go {
+  color: var(--ac);
+  border-color: var(--ac);
+  transform: translateX(3px);
+}
+
+/* ───── Desenho (SVG) ───── */
 svg {
   display: block;
 }
 svg text {
-  font:
-    14px ui-monospace,
-    Consolas,
-    monospace;
-  fill: var(--ink);
+  font: 500 14px var(--mono);
+  fill: var(--txt);
   text-anchor: middle;
 }
 .box rect {
-  fill: var(--panel);
-  stroke: var(--soft);
+  fill: var(--card);
+  stroke: var(--mute);
 }
 .box.hi rect {
-  stroke: var(--accent);
+  stroke: var(--ac);
   stroke-width: 3;
 }
 .box.empty rect {
@@ -183,12 +396,16 @@ svg text {
 }
 .key rect {
   fill: var(--key);
+  transition: fill 0.2s ease;
+}
+.key:hover rect {
+  fill: color-mix(in srgb, var(--ac) 25%, var(--key));
 }
 .key.mv rect {
-  fill: var(--hi);
+  fill: var(--btn);
 }
 .key.mv text {
-  fill: #17202a;
+  fill: var(--btn-t);
 }
 .key.out rect {
   fill: var(--del);
@@ -197,23 +414,22 @@ svg text {
   fill: #fff;
 }
 path {
-  stroke: var(--soft);
-  fill: var(--panel);
-}
-
-.key.vazio rect {
-  fill: var(--panel);
-  stroke: var(--line);
+  stroke: var(--mute);
+  fill: var(--card);
 }
 .key rect {
-  stroke: var(--soft);
+  stroke: var(--mute);
+}
+.key.vazio rect {
+  fill: var(--card);
+  stroke: var(--line);
 }
 svg text.nota {
   font-size: 12px;
-  fill: var(--soft);
+  fill: var(--mute);
 }
 .key.vermelho rect {
-  fill: #b3261e;
+  fill: var(--del);
 }
 .key.preto rect {
   fill: #222831;
@@ -224,9 +440,28 @@ svg text.nota {
 }
 .key.vermelho.mv rect,
 .key.preto.mv rect {
-  stroke: var(--hi);
+  stroke: var(--ac);
   stroke-width: 4;
 }
-.key.vermelho.mv text {
-  fill: #fff;
+
+@media (max-width: 640px) {
+  main {
+    padding-top: 32px;
+  }
+  .right {
+    margin-left: 0;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .right input[type="range"] {
+    flex: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
 }
